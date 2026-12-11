@@ -170,7 +170,9 @@ function draw(){
  for(var k=1;k<=5;k++){var py=headY-k*H*.045;if(py>top){ctx.beginPath();ctx.arc(x+Math.sin(py/H*9+p*6)*W*.030,py,Math.max(2,W*.0022),0,7);ctx.fillStyle='rgba(245,158,11,'+(.75-k*.12)+')';ctx.fill();}}
  // gate at process zone
  var gateY=H*.62,gateIn=clamp((p-.48)/.12),still=1-Math.abs(clamp((p-.60)/.10)-.5)*2;
- if(gateIn>0){ctx.beginPath();ctx.arc(x,gateY,W*.045*(0.7+0.3*gateIn),0,7);ctx.strokeStyle='rgba(245,158,11,'+(.35+.6*Math.max(0,still))+')';ctx.lineWidth=Math.max(2,W*.0024);ctx.shadowColor='rgba(245,158,11,.9)';ctx.shadowBlur=34*Math.max(0,still);ctx.stroke();ctx.shadowBlur=0;}
+ if(gateIn>0){var gr=W*.045*(0.7+0.3*gateIn),gap=.25+clamp((p-.56)/.10)*.9;ctx.strokeStyle='rgba(245,158,11,'+(.35+.6*Math.max(0,still))+')';ctx.lineWidth=Math.max(2,W*.0024);ctx.shadowColor='rgba(245,158,11,.9)';ctx.shadowBlur=34*Math.max(0,still);ctx.beginPath();ctx.arc(x,gateY,gr,-Math.PI/2+gap,Math.PI/2-gap);ctx.stroke();ctx.beginPath();ctx.arc(x,gateY,gr,Math.PI/2+gap,Math.PI*1.5-gap);ctx.stroke();ctx.shadowBlur=0;}
+ for(var n=0;n<4;n++){var ny=H*(.20+n*.07);ctx.beginPath();ctx.arc(x+Math.sin(ny/H*9+p*6)*W*.030,ny,Math.max(3,W*.0035),0,7);ctx.strokeStyle='rgba(245,158,11,'+(headY>ny?.75:.22)+')';ctx.lineWidth=1.6;ctx.stroke();}
+ for(var m=0;m<3;m++){var my=H*(.72+m*.07);ctx.beginPath();ctx.moveTo(x-W*.012,my);ctx.lineTo(x+W*.012,my);ctx.strokeStyle='rgba(245,158,11,'+(headY>my?.65:.2)+')';ctx.lineWidth=2;ctx.stroke();}
  // head node
  ctx.beginPath();ctx.arc(x+Math.sin(headY/H*9+p*6)*W*.030,headY,Math.max(4,W*.004),0,7);ctx.fillStyle='#F59E0B';ctx.shadowColor='rgba(245,158,11,1)';ctx.shadowBlur=22;ctx.fill();ctx.shadowBlur=0;
  // end node
