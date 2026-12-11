@@ -11,13 +11,13 @@
 html{scroll-behavior:smooth}
 body{font-family:Georgia,'Times New Roman',serif;background:#14110c;color:var(--ink);overflow-x:hidden}
 #bg{position:fixed;inset:0;width:100%;height:100%;z-index:0}
-#shade{position:fixed;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,8,5,.82),rgba(10,8,5,.45) 55%,rgba(10,8,5,.05));pointer-events:none}
+#shade{position:fixed;inset:0;z-index:1;background:linear-gradient(90deg,rgba(10,8,5,.88),rgba(10,8,5,.62) 60%,rgba(10,8,5,.18));pointer-events:none}
 main{position:relative;z-index:2}
 nav{background:linear-gradient(180deg,rgba(10,8,5,.75),transparent);position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;font-family:Helvetica,Arial,sans-serif;font-size:13px;letter-spacing:.18em;text-transform:uppercase}
 nav b{color:var(--amber)}
 nav a{color:var(--ink);text-decoration:none;margin-left:22px}
 @media(max-width:700px){nav .links{display:none}}
-section{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 5vw;max-width:1200px}
+section{scroll-margin-top:80px;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 5vw;max-width:1200px}
 .kicker{font-family:Helvetica,Arial,sans-serif;font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
 h1{font-size:clamp(44px,9vw,110px);line-height:.98;font-weight:400}
 h1 em{color:var(--amber);font-style:normal}
@@ -47,6 +47,16 @@ footer a{color:var(--amber)}
 #bar{position:fixed;top:0;left:0;height:3px;background:var(--amber);z-index:6;width:0}
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
+.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 2px 18px;scrollbar-width:none}
+.carousel::-webkit-scrollbar{display:none}
+.ccard{scroll-snap-align:start;flex:0 0 min(320px,82vw);border:1px solid var(--line);border-top:2px solid var(--amber);border-radius:16px;padding:22px;background:rgba(10,8,5,.62)}
+.ccard h3{font-size:23px;font-weight:400;margin-bottom:10px;line-height:1.25}
+.ccard p{color:var(--muted);line-height:1.6;font-size:15px}
+.ccard small{color:var(--amber);letter-spacing:.16em;text-transform:uppercase;font-size:11px;font-family:Helvetica,Arial,sans-serif}
+.ccard img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.ccard a{color:var(--amber);font-family:Helvetica,Arial,sans-serif;font-size:14px;text-decoration:none;display:inline-block;margin-top:14px}
+.car-nav{display:flex;gap:10px;margin-top:4px}
+.car-nav button{padding:10px 18px;font-size:14px}
 @media(prefers-reduced-motion:reduce){.reveal{transition:none;opacity:1;transform:none}}
 </style>
 </head>
@@ -74,12 +84,14 @@ footer a{color:var(--amber)}
 <section id="skills" class="reveal">
 <div class="kicker">02 · Skills in use</div>
 <h2>Tools I work with daily</h2>
-<div class="skill"><span>n8n workflow design</span><small>In use</small></div>
-<div class="skill"><span>Make &amp; Zapier</span><small>In use</small></div>
-<div class="skill"><span>OpenAI API &amp; AI agents</span><small>In use</small></div>
-<div class="skill"><span>REST APIs &amp; Webhooks</span><small>In use</small></div>
-<div class="skill"><span>Google Sheets automation</span><small>In use</small></div>
-<div class="skill"><span>Telegram &amp; CRM integrations</span><small>In use</small></div>
+<div class="carousel" id="skillCar">
+<div class="ccard"><small>In use</small><h3>n8n workflow design</h3><p>Multi-step workflows with approval gates, retries and error alerts.</p></div>
+<div class="ccard"><small>In use</small><h3>Make &amp; Zapier</h3><p>Fast integrations between the tools a company already pays for.</p></div>
+<div class="ccard"><small>In use</small><h3>OpenAI API &amp; AI agents</h3><p>Assistants that draft and classify — a human decides.</p></div>
+<div class="ccard"><small>In use</small><h3>REST APIs &amp; Webhooks</h3><p>Event-driven connections that survive timeouts and bad payloads.</p></div>
+<div class="ccard"><small>In use</small><h3>Google Sheets automation</h3><p>Sheets as a living database: cleaned, synced and reported.</p></div>
+<div class="ccard"><small>In use</small><h3>Telegram &amp; CRM</h3><p>Alerts, approvals and follow-ups where the team already works.</p></div>
+</div><div class="car-nav"><button data-car="skillCar" data-dir="-1">← Prev</button><button data-car="skillCar" data-dir="1">Next →</button></div>
 </section>
 <section id="process" class="reveal">
 <div class="kicker">03 · Process</div>
@@ -94,10 +106,26 @@ footer a{color:var(--amber)}
 <section id="about" class="reveal">
 <div class="kicker">04 · About</div>
 <h2>Advanced AI automation,<br>nearly 3 years in</h2>
+<img src="assets/portrait.webp" alt="Anwar Fahmi" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--amber);margin-bottom:24px">
 <p class="lead">I am Anwar Fahmi, an AI automation specialist based in Algeria, working remotely with companies that want their operations to run themselves — carefully. My rule is simple: automate the repetition, keep the human in charge of the decision.</p>
+<video controls muted playsinline preload="none" poster="hero-poster.jpg" style="width:min(640px,100%);border-radius:16px;border:1px solid var(--line);margin-top:10px"><source src="hero.mp4" type="video/mp4"></video>
+</section>
+<section id="posts" class="reveal">
+<div class="kicker">05 · Writing on LinkedIn</div>
+<h2>Notes from the field</h2>
+<div class="carousel" id="postCar">
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-crm.webp" alt="" loading="lazy"><h3>The same lead, twice</h3><p>Why duplicate CRM records happen — and the deduplication gate that stops them.</p><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-baddata.webp" alt="" loading="lazy"><h3>Test with bad data</h3><p>Workflows break on real data, not demo data. Test the ugly cases first.</p><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-trust.webp" alt="" loading="lazy"><h3>AI drafts, humans decide</h3><p>The trust gate: where automation must stop and ask.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536763078512713728/">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-checks.webp" alt="" loading="lazy"><h3>Three checks before automating</h3><p>Do it manually first, name the approver, log every failure.</p><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-webhooks.webp" alt="" loading="lazy"><h3>Webhooks &amp; REST APIs</h3><p>How systems should talk to each other — and what to do when they don't.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536310258617552896/">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><h3>Support inbox triage</h3><p>Sorting support email automatically without losing the urgent ones.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7534164732971446272/">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-followup.webp" alt="" loading="lazy"><h3>Lead follow-up that never sleeps</h3><p>The follow-up problem every sales team has, and the workflow that fixes it.</p><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">Read on LinkedIn →</a></div>
+<div class="ccard"><small>LinkedIn</small><img src="assets/post-reports.webp" alt="" loading="lazy"><h3>Weekly reports on autopilot</h3><p>The report nobody wants to write, written by the workflow instead.</p><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">Read on LinkedIn →</a></div>
+</div><div class="car-nav"><button data-car="postCar" data-dir="-1">← Prev</button><button data-car="postCar" data-dir="1">Next →</button></div>
 </section>
 <section id="contact" class="reveal">
-<div class="kicker">05 · Contact</div>
+<div class="kicker">06 · Contact</div>
 <h2>Tell me about<br>your workflow</h2>
 <form id="f">
 <input name="name" placeholder="Your name" required>
@@ -108,7 +136,7 @@ footer a{color:var(--amber)}
 </section>
 </main>
 <footer><span>© Anwar Fahmi · anwarefahmi.cv</span><span><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">LinkedIn</a> · <a href="mailto:anwarefahmi19@gmail.com">anwarefahmi19@gmail.com</a></span></footer>
-<div id="place">ALGERIA · REMOTE</div><div id="counter">01 / 05</div>
+<div id="place">ALGERIA · REMOTE</div><div id="counter">01 / 06</div>
 <script>
 (function(){
 var canvas=document.getElementById('bg'),ctx=canvas.getContext('2d');
@@ -135,7 +163,7 @@ function render(){
  current+=(target-current)*0.14;
  if(Math.abs(target-current)<0.0004)current=target;
  draw(false); bar.style.width=(current*100)+'%';
- counter.textContent='0'+Math.min(5,1+Math.floor(current*5))+' / 05';
+ counter.textContent='0'+Math.min(6,1+Math.floor(current*6))+' / 06';
  if(current!==target)requestAnimationFrame(render);else ticking=false;
 }
 function onScroll(){target=progress();if(!ticking){ticking=true;requestAnimationFrame(render);}}
@@ -145,6 +173,7 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('resize',resize);
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.18});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+document.querySelectorAll('[data-car]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.car);el.scrollBy({left:340*Number(b.dataset.dir),behavior:'smooth'});});});
 document.getElementById('f').addEventListener('submit',function(ev){ev.preventDefault();var d=new FormData(ev.target);location.href='mailto:anwarefahmi19@gmail.com?subject='+encodeURIComponent('Workflow project — '+d.get('name'))+'&body='+encodeURIComponent(d.get('msg')+'\n\nFrom: '+d.get('name')+' <'+d.get('email')+'>');});
 })();
 </script>
