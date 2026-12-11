@@ -177,7 +177,7 @@ function draw(){
  for(var n=0;n<4;n++){var ny=H*(.20+n*.07);ctx.beginPath();ctx.arc(x+Math.sin(ny/H*9+p*6)*W*.030,ny,Math.max(3,W*.0035),0,7);ctx.strokeStyle='rgba(245,158,11,'+(headY>ny?.75:.22)+')';ctx.lineWidth=1.6;ctx.stroke();}
  for(var m=0;m<3;m++){var my=H*(.72+m*.07);ctx.beginPath();ctx.moveTo(x-W*.012,my);ctx.lineTo(x+W*.012,my);ctx.strokeStyle='rgba(245,158,11,'+(headY>my?.65:.2)+')';ctx.lineWidth=2;ctx.stroke();}
  // robot carrying a pointer sign at the thread head
- (function(){var rx=x+Math.sin(headY/H*9+p*6)*W*.030,ry=headY,u=Math.max(14,W*.016);
+ (function(){var rx=x+Math.sin(headY/H*9+p*6)*W*.030,ry=headY,u=Math.max(22,W*.026);
  ctx.strokeStyle='rgba(245,158,11,.95)';ctx.lineWidth=Math.max(1.8,W*.002);ctx.lineCap='round';
  // antenna
  ctx.beginPath();ctx.moveTo(rx,ry-u*1.15);ctx.lineTo(rx,ry-u*1.55);ctx.stroke();
@@ -190,8 +190,8 @@ function draw(){
  ctx.beginPath();ctx.roundRect(rx-u*.48,ry-u*.08,u*.96,u*.85,u*.22);ctx.stroke();
  // arm holding pointer sign to the left
  ctx.beginPath();ctx.moveTo(rx-u*.48,ry+u*.25);ctx.lineTo(rx-u*1.25,ry-u*.15);ctx.stroke();
- ctx.beginPath();ctx.moveTo(rx-u*1.25,ry-u*.15);ctx.lineTo(rx-u*3.1,ry-u*.15);ctx.stroke();
- ctx.beginPath();ctx.moveTo(rx-u*3.1,ry-u*.15);ctx.lineTo(rx-u*2.72,ry-u*.46);ctx.moveTo(rx-u*3.1,ry-u*.15);ctx.lineTo(rx-u*2.72,ry+u*.16);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(rx-u*1.25,ry-u*.15);ctx.lineTo(rx-u*4.6,ry-u*.15);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(rx-u*4.6,ry-u*.15);ctx.lineTo(rx-u*4.15,ry-u*.46);ctx.moveTo(rx-u*4.6,ry-u*.15);ctx.lineTo(rx-u*4.15,ry+u*.16);ctx.stroke();
  // other arm down
  ctx.beginPath();ctx.moveTo(rx+u*.48,ry+u*.25);ctx.lineTo(rx+u*.85,ry+u*.72);ctx.stroke();
  })();
