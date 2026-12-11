@@ -70,9 +70,23 @@ footer a{text-decoration:none;font-weight:650}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal,.stage{transition:none;opacity:1;transform:none}.hero-scroll{height:auto}.hero{position:relative}}
+.giant-name{position:fixed;z-index:1;top:6vh;left:50%;transform:translateX(-50%);font-size:19vw;font-weight:900;letter-spacing:.02em;line-height:1;color:#fff;opacity:.16;mix-blend-mode:overlay;pointer-events:none;white-space:nowrap}
+.corner{position:fixed;z-index:20;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#e8edf5;text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.corner.bl{left:clamp(20px,5vw,56px);bottom:26px}
+.corner.br{right:clamp(20px,5vw,56px);bottom:26px;font-weight:800}
+.scroll-hint{transition:opacity .6s ease}
+body.scrolled .scroll-hint{opacity:0}
+.role{background:linear-gradient(90deg,#8fd3ff,#5eead4,#8fd3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:drift 6s linear infinite}
+@keyframes drift{to{background-position:200% 0}}
+.tools{overflow:hidden;flex-wrap:nowrap;-webkit-mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(to right,transparent,#000 12%,#000 88%,transparent)}
+.tools .track{display:flex;gap:12px;width:max-content;animation:ticker 36s linear infinite}
+@keyframes ticker{to{transform:translateX(-50%)}}
 </style>
 </head>
 <body>
+<div class="giant-name" aria-hidden="true">ANWAR</div>
+<div class="corner bl">Algeria · Remote</div>
+<div class="corner br" id="sectionCounter">01 / 05</div>
 <nav>
 <a class="logo" href="#">ANWAR<span>.</span>FAHMI</a>
 <div class="nav-links">
@@ -140,9 +154,11 @@ footer a{text-decoration:none;font-weight:650}
 <div class="step"><div class="num">3</div><h3>Test</h3><p>Duplicates, missing fields and broken inputs — tested before your customers see it.</p></div>
 <div class="step"><div class="num">4</div><h3>Launch</h3><p>Human approval where it matters, error logs, and a system you can trust daily.</p></div>
 </div>
-<div class="tools reveal">
+<div class="tools reveal"><div class="track">
 <span>n8n</span><span>Make</span><span>Zapier</span><span>OpenAI API</span><span>REST APIs</span><span>Webhooks</span><span>Google Sheets</span><span>Telegram</span><span>CRM</span>
-</div>
+
+<span>n8n</span><span>Make</span><span>Zapier</span><span>OpenAI API</span><span>REST APIs</span><span>Webhooks</span><span>Google Sheets</span><span>Telegram</span><span>CRM</span>
+</div></div>
 </section>
 
 <section id="about">
@@ -207,6 +223,9 @@ footer a{text-decoration:none;font-weight:650}
     if(Math.abs(target-current)<0.0004) current=target;
     draw(false);
     bar.style.width=(current*100)+'%';
+    document.body.classList.toggle('scrolled',current>0.01);
+    var sec=Math.min(5,1+Math.floor(current*5));
+    document.getElementById('sectionCounter').textContent='0'+sec+' / 05';
     var idx=current<0.12?0:(current<0.24?1:2);
     stages.forEach(function(s,i){ s.classList.toggle('active',i===idx); });
     if(current!==target) requestAnimationFrame(render); else ticking=false;
