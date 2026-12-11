@@ -210,9 +210,12 @@ body.scrolled .scroll-hint{opacity:0}
     if(frame===lastFrame&&!force) return;
     lastFrame=frame;
     var sx=(frame%COLS)*FW, sy=Math.floor(frame/COLS)*FH;
-    var scale=Math.max(canvas.width/FW,canvas.height/FH);
-    var dw=FW*scale, dh=FH*scale;
-    ctx.drawImage(img,sx,sy,FW,FH,(canvas.width-dw)/2,(canvas.height-dh)/2,dw,dh);
+    var aspect=canvas.width/canvas.height, sw=FW, sh=FH;
+    if(FW/FH>aspect){ sw=FH*aspect; } else { sh=FW/aspect; }
+    var fx=0.60, fy=0.30;
+    var cx=Math.min(FW-sw,Math.max(0,fx*FW-sw/2));
+    var cy=Math.min(FH-sh,Math.max(0,fy*FH-sh/2));
+    ctx.drawImage(img,sx+cx,sy+cy,sw,sh,0,0,canvas.width,canvas.height);
   }
   function pageProgress(){
     var max=document.documentElement.scrollHeight-window.innerHeight;
