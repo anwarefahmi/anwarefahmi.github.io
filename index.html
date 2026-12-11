@@ -206,13 +206,13 @@ body.scrolled .scroll-hint{opacity:0}
   }
   function draw(force){
     if(!ready) return;
-    var START=24; var frame=Math.min(FRAMES-1,Math.max(START,Math.round(START+current*(FRAMES-1-START))));
+    var START=36; var frame=Math.min(FRAMES-1,Math.max(START,Math.round(START+current*(FRAMES-1-START))));
     if(frame===lastFrame&&!force) return;
     lastFrame=frame;
     var sx=(frame%COLS)*FW, sy=Math.floor(frame/COLS)*FH;
     var aspect=canvas.width/canvas.height, sw=FW, sh=FH;
     if(FW/FH>aspect){ sw=FH*aspect; } else { sh=FW/aspect; }
-    var fx=0.50-0.20*current, fy=0.30;
+    var fx=0.55-0.25*current, fy=0.22;
     var cx=Math.min(FW-sw,Math.max(0,fx*FW-sw/2));
     var cy=Math.min(FH-sh,Math.max(0,fy*FH-sh/2));
     ctx.drawImage(img,sx+cx,sy+cy,sw,sh,0,0,canvas.width,canvas.height);
