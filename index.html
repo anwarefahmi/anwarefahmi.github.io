@@ -195,7 +195,7 @@ body.scrolled .scroll-hint{opacity:0}
   var ctx=canvas.getContext('2d');
   var bar=document.getElementById('heroProgress');
   var stages=Array.prototype.slice.call(document.querySelectorAll('.stage'));
-  var COLS=10,ROWS=12,FRAMES=120,FW=640,FH=360;
+  var COLS=10,ROWS=12,FRAMES=120,FW=960,FH=540;
   var img=new Image(), ready=false;
   var target=0,current=0,lastFrame=-1,ticking=false;
   function resize(){
@@ -206,7 +206,7 @@ body.scrolled .scroll-hint{opacity:0}
   }
   function draw(force){
     if(!ready) return;
-    var START=36; var frame=Math.min(FRAMES-1,Math.max(START,Math.round(START+current*(FRAMES-1-START))));
+    var START=0; var frame=Math.min(FRAMES-1,Math.max(START,Math.round(START+current*(FRAMES-1-START))));
     if(frame===lastFrame&&!force) return;
     lastFrame=frame;
     var sx=(frame%COLS)*FW, sy=Math.floor(frame/COLS)*FH;
@@ -235,7 +235,7 @@ body.scrolled .scroll-hint{opacity:0}
   }
   function onScroll(){ target=pageProgress(); if(!ticking){ ticking=true; requestAnimationFrame(render); } }
   img.onload=function(){ ready=true; resize(); onScroll(); };
-  img.src='hero-sprite.jpg';
+  img.src='hero-sprite-hq.jpg';
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',function(){ resize(); onScroll(); });
   onScroll();
