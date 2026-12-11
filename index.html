@@ -34,7 +34,7 @@ h2.stage-title{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:0 0 16px
 .cta{display:inline-block;background:var(--accent);color:#07111f;font-weight:800;text-decoration:none;padding:15px 30px;border-radius:999px;margin-top:26px;box-shadow:0 12px 34px rgba(80,180,255,.35)}
 .cta:hover{background:#b5e3ff}
 .cta.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.5);box-shadow:none;margin-left:12px}
-.scroll-hint{position:absolute;z-index:3;right:clamp(20px,5vw,56px);bottom:34px;color:#dbe4f2;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.85}
+.scroll-hint{position:fixed;z-index:20;right:clamp(20px,5vw,56px);bottom:96px;color:#dbe4f2;font-size:.82rem;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl;opacity:.85}
 .progress{position:fixed;z-index:30;z-index:3;left:0;bottom:0;height:3px;width:0;background:linear-gradient(to right,var(--accent),var(--accent2))}
 main{position:relative;z-index:2;background:transparent;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 section{max-width:1120px;margin:0 auto;padding:clamp(72px,10vw,120px) clamp(20px,5vw,48px);min-height:100svh;display:flex;flex-direction:column;justify-content:center}
@@ -70,7 +70,7 @@ footer a{text-decoration:none;font-weight:650}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.reveal,.stage{transition:none;opacity:1;transform:none}.hero-scroll{height:auto}.hero{position:relative}}
-.giant-name{position:fixed;z-index:1;top:6vh;left:50%;transform:translateX(-50%);font-size:19vw;font-weight:900;letter-spacing:.02em;line-height:1;color:#fff;opacity:.16;mix-blend-mode:overlay;pointer-events:none;white-space:nowrap}
+.giant-name{position:fixed;z-index:1;top:6vh;left:50%;transform:translateX(-50%);font-size:19vw;font-weight:900;letter-spacing:.02em;line-height:1;color:transparent;-webkit-text-stroke:2px rgba(255,255,255,.5);opacity:.55;pointer-events:none;white-space:nowrap}
 .corner{position:fixed;z-index:20;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#e8edf5;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 .corner.bl{left:clamp(20px,5vw,56px);bottom:26px}
 .corner.br{right:clamp(20px,5vw,56px);bottom:26px;font-weight:800}
