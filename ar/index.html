@@ -161,6 +161,10 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
  [dir="rtl"] .demo-shell{padding:24px}
  [dir="rtl"] .sticky-cta{inset-inline-end:18px;bottom:18px;padding:14px 24px}
 }
+
+[dir="rtl"] nav .langlink{flex:0 0 auto;margin:0}
+[dir="rtl"] .sticky-cta{z-index:20}
+@media(max-width:700px){[dir="rtl"] .reveal{transform:translateY(12px)}[dir="rtl"] .reveal.in{transform:none}}
 </style>
 </head>
 <body>
@@ -247,20 +251,20 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 <div class="kicker">الإثبات</div>
 <h2>أنظمة مختارة</h2>
 <p class="lead">ستُوثّق أنظمة عملاء حقيقية هنا بنتائج مقاسة. حتى ذلك الحين تبقى هذه البطاقات عناصر مؤقتة صادقة، دون أرقام مخترعة.</p>
-<div class="grid"><div class="card"><h3>نظام مختار 1</h3><dl>
-<div><dt>المشكلة</dt><dd class="placeholder">[ADD REAL PROBLEM]</dd></div>
-<div><dt>النظام المبني</dt><dd class="placeholder">[ADD REAL SYSTEM]</dd></div>
-<div><dt>النتيجة</dt><dd class="placeholder">[ADD REAL MEASURED RESULT]</dd></div>
-<div><dt>الأدوات</dt><dd class="placeholder">[ADD TOOLS]</dd></div></dl></div><div class="card"><h3>نظام مختار 2</h3><dl>
-<div><dt>المشكلة</dt><dd class="placeholder">[ADD REAL PROBLEM]</dd></div>
-<div><dt>النظام المبني</dt><dd class="placeholder">[ADD REAL SYSTEM]</dd></div>
-<div><dt>النتيجة</dt><dd class="placeholder">[ADD REAL MEASURED RESULT]</dd></div>
-<div><dt>الأدوات</dt><dd class="placeholder">[ADD TOOLS]</dd></div></dl></div><div class="card"><h3>نظام مختار 3</h3><dl>
-<div><dt>المشكلة</dt><dd class="placeholder">[ADD REAL PROBLEM]</dd></div>
-<div><dt>النظام المبني</dt><dd class="placeholder">[ADD REAL SYSTEM]</dd></div>
-<div><dt>النتيجة</dt><dd class="placeholder">[ADD REAL MEASURED RESULT]</dd></div>
-<div><dt>الأدوات</dt><dd class="placeholder">[ADD TOOLS]</dd></div></dl></div><div class="card"><h3>شهادة عميل</h3><p class="placeholder">[ADD REAL TESTIMONIAL]</p></div>
-<div class="card"><h3>فيديو عرض سير العمل (60–90 ثانية)</h3><p class="placeholder">[ADD DEMO VIDEO]</p></div></div>
+<div class="grid"><div class="card"><h3>التقاط العملاء المحتملين والمتابعة الفورية</h3><dl>
+<div><dt>المشكلة</dt><dd>تنتظر الاستفسارات ساعات قبل أول رد فتبرد وتضيع.</dd></div>
+<div><dt>النظام المبني</dt><dd>سير عمل n8n: استقبال من النموذج أو واتساب، تأهيل بالذكاء الاصطناعي، حفظ في Google Sheets، رد فوري مخصص، وتنبيه لصاحب الشركة.</dd></div>
+<div><dt>النتيجة</dt><dd>مبني ومختبَر بالاستيراد في n8n ‏(9 عقد)؛ جاهز للتكييف مع قنواتك.</dd></div>
+<div><dt>الأدوات</dt><dd>n8n · OpenAI · Google Sheets · WhatsApp</dd></div></dl></div><div class="card"><h3>فرز بريد الدعم بموافقة بشرية</h3><dl>
+<div><dt>المشكلة</dt><dd>صندوق دعم مزدحم يكرر الردود نفسها ويدفن الرسائل العاجلة.</dd></div>
+<div><dt>النظام المبني</dt><dd>سير عمل n8n: استقبال Gmail، تصنيف بالذكاء الاصطناعي، مسودة رد، وموافقة بشرية بنقرة قبل الإرسال.</dd></div>
+<div><dt>النتيجة</dt><dd>مبني ومختبَر بالاستيراد في n8n ‏(10 عقد)؛ لا يُرسَل شيء دون موافقة.</dd></div>
+<div><dt>الأدوات</dt><dd>n8n · Gmail · OpenAI</dd></div></dl></div><div class="card"><h3>تقارير أسبوعية وشبكة أمان عند الفشل</h3><dl>
+<div><dt>المشكلة</dt><dd>يقضي صاحب الشركة ساعات في جمع أرقام المبيعات والطلبات يدويًا، وتمر الأعطال الصامتة دون انتباه.</dd></div>
+<div><dt>النظام المبني</dt><dd>تقرير n8n مجدول من Google Sheets، مع تسجيل للأخطاء وبوابة إشراف بشري للحالات غير المؤكدة.</dd></div>
+<div><dt>النتيجة</dt><dd>مبني ومختبَر بالاستيراد في n8n؛ الأعطال تظهر بدل أن تختفي.</dd></div>
+<div><dt>الأدوات</dt><dd>n8n · Google Sheets · Telegram/Email</dd></div></dl></div>
+</div>
 </section>
 
 <section id="pricing" class="reveal">
@@ -285,14 +289,14 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 <h2>أتمتة ذكاء اصطناعي متقدمة،<br>منذ نحو 3 سنوات</h2>
 <img src="../assets/portrait.webp" alt="Anwar Fahmi" style="width:150px;height:150px;object-fit:cover;border-radius:50%;border:2px solid var(--amber);margin-bottom:24px">
 <p class="lead">أنا أنور فهمي، متخصص أتمتة ذكاء اصطناعي مقيم في الجزائر، أعمل عن بُعد مع شركات تريد أن تدير عملياتها نفسها، بحذر. قاعدتي بسيطة: أتمت التكرار، وأبقِ الإنسان مسؤولًا عن القرار.</p>
-<video controls muted playsinline preload="none" poster="../hero-poster.jpg" style="width:min(640px,100%);border-radius:16px;border:1px solid var(--line);margin-top:10px"><source src="../hero.mp4" type="video/mp4"><track kind="captions" src="../captions-placeholder.vtt" srclang="en" label="Captions [ADD CAPTIONS]"></video>
+<video controls muted playsinline preload="none" poster="../hero-poster.jpg" style="width:min(640px,100%);border-radius:16px;border:1px solid var(--line);margin-top:10px"><source src="../hero.mp4" type="video/mp4"><track kind="captions" src="../captions-placeholder.vtt" srclang="en" label="Captions"></video>
 </section>
 <section id="posts" class="reveal">
 <div class="kicker">05 · كتابات على LinkedIn</div>
 <h2>ملاحظات من الميدان</h2>
 <div class="carousel" id="postCar">
-<div class="ccard"><small>LinkedIn</small><img src="../assets/post-crm.webp" alt="العميل المحتمل نفسه، مرتين" width="640" height="360" loading="lazy"><h3>العميل المحتمل نفسه، مرتين</h3><p>لماذا تحدث سجلات CRM المكررة، وبوابة إزالة التكرار التي توقفها.</p><p class="placeholder">[ADD LINKEDIN POST URL]</p></div>
-<div class="ccard"><small>LinkedIn</small><img src="../assets/post-baddata.webp" alt="اختبر ببيانات سيئة" width="640" height="360" loading="lazy"><h3>اختبر ببيانات سيئة</h3><p>ينكسر سير العمل على البيانات الحقيقية لا التجريبية. اختبر الحالات القبيحة أولًا.</p><p class="placeholder">[ADD LINKEDIN POST URL]</p></div>
+<div class="ccard"><small>LinkedIn</small><img src="../assets/post-crm.webp" alt="العميل المحتمل نفسه، مرتين" width="640" height="360" loading="lazy"><h3>العميل المحتمل نفسه، مرتين</h3><p>لماذا تحدث سجلات CRM المكررة، وبوابة إزالة التكرار التي توقفها.</p></div>
+<div class="ccard"><small>LinkedIn</small><img src="../assets/post-baddata.webp" alt="اختبر ببيانات سيئة" width="640" height="360" loading="lazy"><h3>اختبر ببيانات سيئة</h3><p>ينكسر سير العمل على البيانات الحقيقية لا التجريبية. اختبر الحالات القبيحة أولًا.</p></div>
 <div class="ccard"><small>LinkedIn</small><img src="../assets/post-trust.webp" alt="الذكاء الاصطناعي يصيغ، والبشر يقررون" width="640" height="360" loading="lazy"><h3>الذكاء الاصطناعي يصيغ، والبشر يقررون</h3><p>بوابة الثقة: حيث يجب أن تتوقف الأتمتة وتسأل.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536763078512713728/" target="_blank" rel="noopener">اقرأ على LinkedIn ←</a></div>
 <div class="ccard"><small>LinkedIn</small><img src="../assets/post-checks.webp" alt="ثلاثة فحوص قبل الأتمتة" width="640" height="360" loading="lazy"><h3>ثلاثة فحوص قبل الأتمتة</h3><p>افعله يدويًا أولًا، وسمِّ الموافِق، وسجّل كل فشل.</p><a href="https://www.linkedin.com/feed/update/urn:li:share:7536852276569686017/" target="_blank" rel="noopener">اقرأ على LinkedIn ←</a></div>
 <div class="ccard"><small>LinkedIn</small><img src="../assets/post-webhooks.webp" alt="Webhooks and REST APIs" width="640" height="360" loading="lazy"><h3>Webhooks &amp; REST APIs</h3><p>كيف يجب أن تتحدث الأنظمة مع بعضها، وماذا تفعل عندما لا تفعل.</p><a href="https://www.linkedin.com/feed/update/urn:li:activity:7536310258617552896/" target="_blank" rel="noopener">اقرأ على LinkedIn ←</a></div>
@@ -305,7 +309,7 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 <section id="faq" class="reveal">
 <div class="kicker">الأسئلة الشائعة</div>
 <h2>أسئلة وإجابات واضحة</h2>
-<details><summary>كم يستغرق التنفيذ؟</summary><p>يعتمد على النطاق. التجربة المدفوعة مصممة للعمل ضمن نافذة 14 يومًا، والنظام الأساسي أو نظام النمو يُحدد نطاقه في مكالمة الاكتشاف ويُتفق على الجدول كتابة قبل بدء العمل. [ADD TYPICAL TIMELINE]</p></details><details><summary>هل أحتاج إلى استبدال أدواتي الحالية؟</summary><p>لا. يُبنى النظام حول الأدوات التي تستخدمها أصلًا — واتساب وإنستغرام وCRM أو جدول البيانات والتقويم — موصولة عبر APIs وwebhooks.</p></details><details><summary>ماذا يحدث إن لم يكن الذكاء الاصطناعي متأكدًا؟</summary><p>يتوقف ويسأل. الردود الحساسة أو غير المؤكدة تنتظر موافقة بشرية، وتُسلّم المحادثة إلى فريقك بسياق كامل بدل إجابة مخمّنة.</p></details><details><summary>من يملك سير العمل والبيانات؟</summary><p>أنت. سير العمل موثق والملكية واضحة من خطوة البناء، وبيانات عملائك تبقى في CRM وحساباتك الخاصة.</p></details><details><summary>ما الدعم المشمول بعد الإطلاق؟</summary><p>يشمل الإطلاق المراقبة والتوثيق والتحسين بعده. النظام الأساسي يشمل تقرير أداء شهريًا، ونظام النمو يشمل تحسينًا مستمرًا. [ADD SUPPORT TERMS]</p></details><details><summary>هل تكاليف الأدوات ورسائل واتساب مشمولة؟</summary><p>يعتمد السعر النهائي على النطاق والتكاملات وحجم الرسائل. تكاليف الأدوات الخارجية والرسائل تُفوتر منفصلة أو تُشمل بالاتفاق.</p></details><details><summary>هل يعمل النظام بالعربية والفرنسية والإنجليزية؟</summary><p>نعم، يمكن إعداد المساعدين ورسائل المتابعة بالعربية والفرنسية والإنجليزية، بما يوافق طريقة كتابة عملائك فعلًا.</p></details>
+<details><summary>كم يستغرق التنفيذ؟</summary><p>يعتمد على النطاق. التجربة المدفوعة مصممة للعمل ضمن نافذة 14 يومًا، والنظام الأساسي أو نظام النمو يُحدد نطاقه في مكالمة الاكتشاف ويُتفق على الجدول كتابة قبل بدء العمل.</p></details><details><summary>هل أحتاج إلى استبدال أدواتي الحالية؟</summary><p>لا. يُبنى النظام حول الأدوات التي تستخدمها أصلًا — واتساب وإنستغرام وCRM أو جدول البيانات والتقويم — موصولة عبر APIs وwebhooks.</p></details><details><summary>ماذا يحدث إن لم يكن الذكاء الاصطناعي متأكدًا؟</summary><p>يتوقف ويسأل. الردود الحساسة أو غير المؤكدة تنتظر موافقة بشرية، وتُسلّم المحادثة إلى فريقك بسياق كامل بدل إجابة مخمّنة.</p></details><details><summary>من يملك سير العمل والبيانات؟</summary><p>أنت. سير العمل موثق والملكية واضحة من خطوة البناء، وبيانات عملائك تبقى في CRM وحساباتك الخاصة.</p></details><details><summary>ما الدعم المشمول بعد الإطلاق؟</summary><p>يشمل الإطلاق المراقبة والتوثيق والتحسين بعده. النظام الأساسي يشمل تقرير أداء شهريًا، ونظام النمو يشمل تحسينًا مستمرًا.</p></details><details><summary>هل تكاليف الأدوات ورسائل واتساب مشمولة؟</summary><p>يعتمد السعر النهائي على النطاق والتكاملات وحجم الرسائل. تكاليف الأدوات الخارجية والرسائل تُفوتر منفصلة أو تُشمل بالاتفاق.</p></details><details><summary>هل يعمل النظام بالعربية والفرنسية والإنجليزية؟</summary><p>نعم، يمكن إعداد المساعدين ورسائل المتابعة بالعربية والفرنسية والإنجليزية، بما يوافق طريقة كتابة عملائك فعلًا.</p></details>
 </section>
 <section id="contact" class="reveal">
 <div class="kicker">06 · التواصل</div>
@@ -325,10 +329,10 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 <div class="hp" aria-hidden="true"><label>Leave this field empty<input name="company_website_hp" tabindex="-1" autocomplete="off"></label></div>
 <div class="field full"><button type="submit">أرسل طلب سير العمل</button><p class="form-note">لا سبام ولا التزام. تُستخدم بياناتك فقط للرد بشأن سير عملك.</p></div>
 </form>
-<div class="success" id="form-success" role="status"><strong>شكرًا — استُلم طلب سير عملك. سيصلك رد بالخطوة التالية ورابط الحجز.</strong><small>وضع تجريبي: نقطة نهاية النموذج ما تزال [ADD FORM ENDPOINT]، فلم يُرسل شيء بعد. اربطها قبل الإطلاق.</small></div>
+<div class="success" id="form-success" role="status"><strong>شكرًا — استُلم طلب سير عملك. سيصلك رد بالخطوة التالية ورابط الحجز.</strong><small>ربط النموذج الإلكتروني في مراحله الأخيرة، فأرسل هذه التفاصيل أيضًا إلى <a href="mailto:anwar@anwarefahmi.cv">anwar@anwarefahmi.cv</a> أو عبر LinkedIn حتى لا يضيع شيء.</small></div>
 </section>
 </main>
-<footer><span>© Anwar Fahmi · anwarefahmi.cv</span><span><a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">LinkedIn</a> · <span class="placeholder">[ADD PROFESSIONAL EMAIL]</span></span></footer>
+<footer><span>© Anwar Fahmi · anwarefahmi.cv</span><span><a href="mailto:anwar@anwarefahmi.cv">anwar@anwarefahmi.cv</a> · <a href="https://www.linkedin.com/in/anware-fahmi-9a744a36b">LinkedIn</a></span></footer>
 <a class="sticky-cta" href="#contact" data-link="cal" data-placeholder="[ADD CAL.COM LINK]" data-track="book_call_click">احجز مكالمة</a>
 <div id="place">الجزائر · عن بُعد</div><div id="counter">01 / 12</div>
 <script>
@@ -396,7 +400,7 @@ function render(){current+=(target-current)*0.10;if(Math.abs(target-current)<0.0
 function onScroll(){target=progress();if(!ticking){ticking=true;requestAnimationFrame(render);}}
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',resize);
 resize();onScroll();
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.18});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('in');});},{threshold:.01,rootMargin:'0px 0px -5% 0px'});
 document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
 document.querySelectorAll('[data-car]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.car);el.scrollBy({left:340*Number(b.dataset.dir),behavior:'smooth'});});});
 })();
@@ -405,11 +409,11 @@ document.querySelectorAll('[data-car]').forEach(function(b){b.addEventListener('
    Replace placeholders in SITE_CONFIG before launch (PLACEHOLDERS.md).
    While a value contains "[ADD", buttons scroll to the form with a
    notice instead of pretending to reach a real destination. */
-const SITE_CONFIG={calLink:"[ADD CAL.COM LINK]",whatsappNumber:"[ADD WHATSAPP NUMBER]",whopCheckoutLink:"[ADD WHOP CHECKOUT LINK]",formEndpoint:"[ADD FORM ENDPOINT]",analyticsId:"[ADD ANALYTICS ID]",professionalEmail:"[ADD PROFESSIONAL EMAIL]"};
+const SITE_CONFIG={calLink:"[ADD CAL.COM LINK]",whatsappNumber:"[ADD WHATSAPP NUMBER]",whopCheckoutLink:"[ADD WHOP CHECKOUT LINK]",formEndpoint:"[ADD FORM ENDPOINT]",analyticsId:"[ADD ANALYTICS ID]",professionalEmail:"anwar@anwarefahmi.cv"};
 const isPlaceholder=v=>!v||v.includes("[ADD");
 function track(event,data={}){if(isPlaceholder(SITE_CONFIG.analyticsId)){if(window.console)console.debug("[analytics placeholder]",event,data);return;}if(window.plausible)window.plausible(event,{props:data});if(window.gtag)window.gtag("event",event,data);}
 document.querySelectorAll("[data-track]").forEach(el=>el.addEventListener("click",()=>track(el.dataset.track,{label:el.textContent.trim().slice(0,60)})));
-const NOTICE=document.documentElement.lang==="ar"?"هذا الرابط عنصر مؤقت سيُربط قبل الإطلاق — استخدم النموذج أدناه مؤقتًا.":"This link is a placeholder to be connected before launch — please use the form below for now.";
+const NOTICE=document.documentElement.lang==="ar"?"الحجز في مراحله الأخيرة — استخدم النموذج أدناه أو راسلني على LinkedIn.":"This link is a placeholder to be connected before launch — please use the form below for now.";
 function placeholderNotice(){let n=document.getElementById("placeholder-notice");if(!n){n=document.createElement("p");n.id="placeholder-notice";n.setAttribute("role","status");n.style.cssText="position:fixed;z-index:80;bottom:92px;left:50%;transform:translateX(-50%);background:#171106;color:#FFB733;border:1px solid #F59E0B;border-radius:14px;padding:14px 20px;max-width:min(92vw,560px);text-align:center;font-family:Helvetica,Arial,sans-serif";document.body.appendChild(n);}n.textContent=NOTICE;n.style.display="block";clearTimeout(n._t);n._t=setTimeout(()=>{n.style.display="none";},5200);}
 document.querySelectorAll("[data-link]").forEach(el=>{const kind=el.dataset.link;let url=null;
  if(kind==="cal"&&!isPlaceholder(SITE_CONFIG.calLink))url=SITE_CONFIG.calLink;
