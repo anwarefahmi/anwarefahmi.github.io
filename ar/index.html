@@ -142,6 +142,25 @@ fieldset{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 [dir="rtl"] nav a{margin-left:0;margin-right:22px}
 [dir="rtl"] #shade{background:linear-gradient(270deg,rgba(10,12,16,.55),rgba(10,12,16,.18) 60%,rgba(10,12,16,0))}
 
+
+/* --- Arabic measurements matched to the English version (2026-12-26) --- */
+[dir="rtl"] body{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] summary{font-family:'Segoe UI',Tahoma,Arial,sans-serif}
+[dir="rtl"] h1{line-height:1.15}
+[dir="rtl"] h2{line-height:1.25}
+[dir="rtl"] nav,[dir="rtl"] .kicker,[dir="rtl"] .badge,[dir="rtl"] .step-no,[dir="rtl"] .card dt,[dir="rtl"] .skill small,[dir="rtl"] .ccard small,[dir="rtl"] .step b,[dir="rtl"] #counter,[dir="rtl"] #place{letter-spacing:0}
+[dir="rtl"] nav>span:first-child{letter-spacing:.18em}
+[dir="rtl"] .check{margin:6px 0 6px 16px}
+[dir="rtl"] img,[dir="rtl"] video{max-width:100%;height:auto}
+[dir="rtl"] section{width:100%}
+@media(max-width:700px){
+ [dir="rtl"] nav{padding:16px 5vw}
+ [dir="rtl"] h1{font-size:clamp(44px,9vw,110px)}
+ [dir="rtl"] h2{font-size:clamp(34px,6vw,64px)}
+ [dir="rtl"] section{padding:14vh 5vw;min-height:100vh}
+ [dir="rtl"] .demo-shell{padding:24px}
+ [dir="rtl"] .sticky-cta{inset-inline-end:18px;bottom:18px;padding:14px 24px}
+}
 </style>
 </head>
 <body>
